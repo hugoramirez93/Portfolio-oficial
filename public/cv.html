@@ -9,39 +9,46 @@
       content="Hugo Ramírez — Technical Support Specialist (L1/L2). Enterprise SaaS & CPQ. 92% CSAT, 20+ cases per day, 15+ enterprise accounts."
     />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
 
     <style>
       /* ============================================================
-         PALETTE — mirrors the portfolio design tokens
+         AURORA PAPER — single-page CV
+         Palette mirrors the portfolio's light theme tokens.
          ============================================================ */
       :root {
-        --ink: #0b1220;
-        --ink-2: #33415c;
-        --muted: #5a6880;
-        --line: #e2e8f2;
-        --line-strong: #c9d5e6;
-        --accent: #0369a1;
-        --accent-2: #4f46e5;
-        --chip: #eef2fb;
-        --success: #0a6e45;
-
-        --hdr-bg-1: #04060d;
-        --hdr-ink: #eaf1fb;
-        --hdr-muted: #9fb0c9;
+        --ink: #0a1020;
+        --ink-2: #26314b;
+        --muted: #586585;
+        --faint: #7b879e;
+        --accent: #0e7490;
+        --accent-2: #6d28d9;
         --cyan: #22d3ee;
-        --indigo: #818cf8;
+        --violet: #8b5cf6;
+        --navy: #0b1220;
+        --line: rgba(15, 23, 42, 0.12);
+        --line-soft: rgba(15, 23, 42, 0.08);
+        --surface: #f6f8fc;
+        --ok: #047857;
+        --warn: #8f5600;
 
-        --sev-critical: #b02525;
-        --sev-high: #8f5600;
+        --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --font-display: 'Sora', 'Inter', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+        /* One knob for the whole document: bump it until the page is full,
+           lower it if any section clips. */
+        --fs-body: 9.4pt;
+        --fs-small: 7.6pt;
+        --fs-micro: 6.9pt;
       }
 
       * {
@@ -55,27 +62,26 @@
       }
 
       body {
-        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-family: var(--font-body);
         background: #0b0f17;
         color: var(--ink);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        font-variant-numeric: tabular-nums;
       }
 
-      /* --------------------------- toolbar (screen only) ---------- */
       .toolbar {
         position: fixed;
-        top: 20px;
+        bottom: 20px;
         right: 20px;
         z-index: 50;
         display: flex;
         gap: 10px;
-        align-items: center;
       }
 
       .toolbar a,
       .toolbar button {
-        font-family: inherit;
+        font-family: var(--font-body);
         font-size: 13px;
         font-weight: 600;
         padding: 11px 18px;
@@ -86,7 +92,6 @@
         color: #e9f0fb;
         cursor: pointer;
         text-decoration: none;
-        transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
       }
 
       .toolbar button.primary {
@@ -95,12 +100,6 @@
         color: #04131a;
       }
 
-      .toolbar button:hover,
-      .toolbar a:hover {
-        transform: translateY(-2px);
-      }
-
-      /* --------------------------- page --------------------------- */
       @page {
         size: A4;
         margin: 0;
@@ -110,142 +109,124 @@
         display: flex;
         flex-direction: column;
         width: 210mm;
-        min-height: 296mm;
+        height: 297mm;
         margin: 24px auto;
-        background: #ffffff;
+        background: #fff;
         color: var(--ink);
+        line-height: 1.45;
+        overflow: hidden;
         box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.85);
-        line-height: 1.5;
-        overflow: hidden;
       }
 
-      .wrap {
-        padding: 0 12mm;
+      /* ---------------------------- header -------------------------- */
+      .hdr {
+        flex: none;
+        background: var(--navy);
+        color: #eaf1fb;
       }
 
-      /* --------------------------- header ------------------------- */
-      header.hdr {
-        position: relative;
-        background: radial-gradient(120% 160% at 10% 0%, #0d1b30 0%, var(--hdr-bg-1) 58%);
-        color: var(--hdr-ink);
-        padding: 4.5mm 0 4mm;
-        overflow: hidden;
+      .hdr__strip {
+        height: 1.6mm;
+        background: linear-gradient(90deg, var(--cyan), #818cf8 48%, var(--violet));
       }
 
-      header.hdr::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background-image: linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
-        background-size: 32px 32px;
-        -webkit-mask-image: linear-gradient(to bottom, #000, transparent 92%);
-        mask-image: linear-gradient(to bottom, #000, transparent 92%);
-        pointer-events: none;
-      }
-
-      header.hdr::after {
-        content: '';
-        position: absolute;
-        top: -70px;
-        right: -50px;
-        width: 250px;
-        height: 250px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(34, 211, 238, 0.24), transparent 68%);
-        pointer-events: none;
-      }
-
-      .hdr-inner {
-        position: relative;
-        z-index: 1;
-      }
-
-      .hdr-top {
+      .hdr__inner {
         display: flex;
         align-items: center;
-        gap: 13px;
+        justify-content: space-between;
+        gap: 8mm;
+        padding: 5mm 11mm 5.5mm;
       }
 
-      /* Small, understated photo: no heavy glow, just a thin ring. */
+      .identity {
+        display: flex;
+        align-items: center;
+        gap: 4.5mm;
+        min-width: 0;
+      }
+
       .avatar {
-        width: 50px;
-        height: 50px;
+        width: 18mm;
+        height: 18mm;
         border-radius: 50%;
         object-fit: cover;
         object-position: top;
-        flex-shrink: 0;
+        flex: none;
         border: 1.5px solid rgba(148, 163, 184, 0.55);
       }
 
       .name {
-        font-size: 25px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        line-height: 1.04;
-        background-image: linear-gradient(102deg, #ffffff 0%, var(--cyan) 46%, var(--indigo) 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        font-family: var(--font-display);
+        font-size: 25pt;
+        font-weight: 700;
+        line-height: 0.98;
+        letter-spacing: -0.025em;
+        color: #fff;
+        white-space: nowrap;
       }
 
       .role {
-        margin-top: 4px;
-        font-size: 13px;
+        margin-top: 1.4mm;
+        font-size: 10pt;
         font-weight: 600;
-        color: var(--hdr-ink);
+        letter-spacing: -0.01em;
+        color: #eaf1fb;
       }
 
       .role span {
-        color: var(--cyan);
+        color: #67e8f9;
       }
 
       .focus {
-        margin-top: 2px;
-        font-size: 11px;
-        font-weight: 500;
-        color: var(--hdr-muted);
-        letter-spacing: 0.01em;
+        margin-top: 0.8mm;
+        font-size: 7.8pt;
+        color: #a9b7cc;
       }
 
-      .hdr-contact {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px 15px;
-        margin-top: 10px;
-        padding-top: 9px;
-        border-top: 1px solid rgba(148, 163, 184, 0.18);
+      .contact {
+        display: grid;
+        grid-template-columns: auto auto;
+        gap: 1.3mm 6mm;
+        align-content: center;
       }
 
-      .hdr-contact a,
-      .hdr-contact span {
+      .contact a,
+      .contact span {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        font-size: 10.4px;
-        color: var(--hdr-ink);
+        gap: 1.5mm;
+        font-size: 7.3pt;
+        color: #e6edf7;
         text-decoration: none;
         white-space: nowrap;
       }
 
-      .hdr-contact svg {
-        width: 11.5px;
-        height: 11.5px;
-        color: var(--cyan);
-        flex-shrink: 0;
+      .contact .wide {
+        grid-column: 1 / -1;
       }
 
-      /* --------------------------- stats strip -------------------- */
+      .contact svg {
+        width: 2.7mm;
+        height: 2.7mm;
+        color: #67e8f9;
+        flex: none;
+      }
+
+      /* ---------------------------- stats --------------------------- */
       .stats {
+        flex: none;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         border-bottom: 1px solid var(--line);
-        background: linear-gradient(180deg, #f8fbff, #ffffff);
       }
 
       .stat {
-        padding: 4px 9px;
-        border-right: 1px solid var(--line);
+        padding: 2.6mm 5mm;
+        border-right: 1px solid var(--line-soft);
+      }
+
+      .stat:first-child {
+        padding-left: 11mm;
       }
 
       .stat:last-child {
@@ -254,82 +235,77 @@
 
       .stat b {
         display: block;
-        font-size: 15.5px;
-        font-weight: 800;
+        font-family: var(--font-display);
+        font-size: 16.5pt;
+        font-weight: 700;
+        line-height: 1;
         letter-spacing: -0.02em;
         color: var(--accent);
-        line-height: 1.1;
       }
 
-      .stat .lbl {
+      .stat span {
         display: block;
-        margin-top: 1.5px;
-        font-size: 8.3px;
-        font-weight: 700;
-        letter-spacing: 0.05em;
+        margin-top: 0.9mm;
+        font-family: var(--font-mono);
+        font-size: var(--fs-micro);
+        font-weight: 500;
+        letter-spacing: 0.09em;
         text-transform: uppercase;
         color: var(--muted);
-        line-height: 1.25;
       }
 
-      /* --------------------------- body grid ---------------------- */
+      /* ---------------------------- body ---------------------------- */
       .body {
         flex: 1;
         display: grid;
-        grid-template-columns: 1.68fr 1fr;
-        align-items: stretch;
+        grid-template-columns: 64% 36%;
+        min-height: 0;
       }
 
-      .col-main {
-        padding: 6mm 6.5mm 6mm 12mm;
-        border-right: 1px solid var(--line);
+      .main {
+        padding: 6mm 5mm 4mm 11mm;
+        border-right: 1px solid var(--line-soft);
+        min-width: 0;
       }
 
-      .col-side {
+      .side {
         display: flex;
         flex-direction: column;
-        padding: 6mm 12mm 6mm 6.5mm;
-        background: linear-gradient(180deg, #fbfcfe, #ffffff);
-      }
-
-      /* Anchor Languages to the bottom so the column does not end in a
-         block of unexplained white space when the main column is taller. */
-      .col-side > .section:last-child {
-        margin-top: auto;
-        padding-top: 4mm;
+        padding: 6mm 11mm 4mm 5mm;
+        background: var(--surface);
+        min-width: 0;
       }
 
       .section {
-        margin-bottom: 4.5mm;
+        margin-bottom: 4mm;
       }
 
       .section:last-child {
         margin-bottom: 0;
       }
 
-      .section-title {
+      .sec-title {
         display: flex;
         align-items: center;
-        gap: 8px;
-        margin-bottom: 7px;
-        font-size: 10px;
+        gap: 2.5mm;
+        margin-bottom: 2.6mm;
+        font-size: 7.3pt;
         font-weight: 800;
-        letter-spacing: 0.17em;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
         color: var(--accent);
       }
 
-      .section-title::after {
+      .sec-title::after {
         content: '';
         flex: 1;
         height: 1px;
-        background: linear-gradient(90deg, var(--line-strong), transparent);
+        background: linear-gradient(90deg, var(--line), transparent);
       }
 
-      /* --------------------------- summary ------------------------ */
       .summary {
-        font-size: 10.5px;
-        line-height: 1.45;
+        font-size: var(--fs-body);
+        line-height: 1.5;
         color: var(--ink-2);
       }
 
@@ -338,345 +314,214 @@
         font-weight: 700;
       }
 
-      /* --------------------------- entry -------------------------- */
+      /* --------------------------- experience ----------------------- */
       .entry {
-        position: relative;
-        padding-left: 13px;
-        margin-bottom: 8px;
+        margin-bottom: 3.2mm;
         break-inside: avoid;
-        page-break-inside: avoid;
       }
 
       .entry:last-child {
         margin-bottom: 0;
       }
 
-      .entry::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 3px;
-        bottom: 2px;
-        width: 2px;
-        border-radius: 2px;
-        background: linear-gradient(180deg, var(--accent), rgba(79, 70, 229, 0.25));
-      }
-
-      .entry-head {
+      .entry__head {
         display: flex;
-        justify-content: space-between;
-        gap: 12px;
         align-items: baseline;
+        justify-content: space-between;
+        gap: 4mm;
       }
 
-      .entry-title {
-        font-size: 12px;
+      .entry__role {
+        font-size: 9.7pt;
         font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.012em;
         color: var(--ink);
-        letter-spacing: -0.01em;
       }
 
-      .entry-org {
-        font-size: 10.8px;
+      .entry__org {
+        margin-top: 0.3mm;
+        font-size: 8.5pt;
         font-weight: 600;
         color: var(--accent);
       }
 
-      .entry-period {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 9.3px;
+      .entry__period {
+        flex: none;
+        font-family: var(--font-mono);
+        font-size: 7pt;
         font-weight: 500;
         color: var(--muted);
         white-space: nowrap;
       }
 
-      .entry-context {
-        font-size: 10.2px;
-        color: var(--muted);
-        margin-top: 1px;
+      .entry__context {
+        margin-top: 0.5mm;
+        font-size: 7.4pt;
         font-style: italic;
+        color: var(--muted);
       }
 
-      ul.bullets {
+      .bullets {
+        display: grid;
+        gap: 0.9mm;
+        margin-top: 1.4mm;
         list-style: none;
-        margin-top: 5px;
       }
 
-      ul.bullets li {
+      .bullets li {
         position: relative;
-        padding-left: 12px;
-        margin-bottom: 2.5px;
-        font-size: 10px;
-        line-height: 1.4;
+        padding-left: 3.2mm;
+        font-size: var(--fs-body);
+        line-height: 1.42;
         color: var(--ink-2);
+        break-inside: avoid;
       }
 
-      ul.bullets li::before {
+      .bullets li::before {
         content: '';
         position: absolute;
         left: 0;
-        top: 6px;
-        width: 4px;
-        height: 4px;
-        border-radius: 1px;
+        top: 1.15mm;
+        width: 1.15mm;
+        height: 1.15mm;
         background: var(--accent);
         transform: rotate(45deg);
       }
 
-      /* --------------------------- incident cases ----------------- */
-      .case {
-        border: 1px solid var(--line);
-        border-left: 3px solid var(--sev-critical);
-        border-radius: 7px;
-        padding: 5px 8px 6px;
-        margin-bottom: 4px;
-        background: #fbfdff;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        line-height: 1.4;
-      }
-
-      .case.high {
-        border-left-color: var(--sev-high);
-      }
-
-      .case:last-child {
-        margin-bottom: 0;
-      }
-
-      .badge {
-        display: inline-block;
-        font-size: 8px;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 1.5px 6px;
-        margin-right: 6px;
-        border-radius: 999px;
-        color: #fff;
-        background: var(--sev-critical);
-        vertical-align: 1px;
-      }
-
-      .badge.high {
-        background: var(--sev-high);
-      }
-
-      .case-title {
-        font-size: 11.1px;
-        font-weight: 700;
-        color: var(--ink);
-        margin-right: 5px;
-      }
-
-      .case-cat {
-        font-size: 8.8px;
-        color: var(--muted);
-        font-weight: 600;
-      }
-
-      .case-line {
-        font-size: 10.1px;
-        line-height: 1.45;
-        color: var(--ink-2);
-        margin-top: 1px;
-      }
-
-      /* --------------------------- sidebar bits ------------------- */
-      .comp-group {
-        margin-bottom: 7px;
-        break-inside: avoid;
-      }
-
-      .comp-group:last-child {
-        margin-bottom: 0;
-      }
-
-      .comp-title {
-        font-size: 9.8px;
-        font-weight: 700;
-        color: var(--ink);
-        margin-bottom: 4px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      .comp-title::before {
-        content: '';
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--accent);
-      }
-
-      .comp-items {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-      }
-
-      .comp-items span {
-        font-size: 9.3px;
-        font-weight: 500;
-        padding: 2.5px 7px;
-        border-radius: 6px;
-        background: #fff;
-        border: 1px solid var(--line);
-        color: var(--ink-2);
+      /* --------------------------- education ------------------------ */
+      .edu-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.6mm 5mm;
       }
 
       .edu {
         break-inside: avoid;
-        margin-bottom: 7px;
-        padding-left: 10px;
-        border-left: 2px solid var(--line);
       }
 
-      .edu:last-child {
+      .edu__degree {
+        font-size: 8.5pt;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+
+      .edu__inst {
+        margin-top: 0.4mm;
+        font-size: 7.2pt;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+
+      .status {
+        display: inline-block;
+        margin-left: 1mm;
+        padding: 0.25mm 1.3mm;
+        border-radius: 1.4mm;
+        font-family: var(--font-mono);
+        font-size: 5.9pt;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        vertical-align: 0.35mm;
+        white-space: nowrap;
+      }
+
+      .status--done {
+        background: #e8f7ef;
+        color: var(--ok);
+      }
+
+      .status--progress {
+        background: #fdf3e3;
+        color: var(--warn);
+      }
+
+      /* ---------------------------- skills -------------------------- */
+      .skill-group {
+        margin-bottom: 3.4mm;
+      }
+
+      .skill-group:last-child {
         margin-bottom: 0;
       }
 
-      .edu-degree {
-        font-size: 10.4px;
-        font-weight: 700;
-        color: var(--ink);
-        line-height: 1.3;
-      }
-
-      .edu-inst {
-        font-size: 9.6px;
-        color: var(--ink-2);
-        margin-top: 1px;
-      }
-
-      .edu-meta {
+      .skill-group h3 {
         display: flex;
         align-items: center;
-        gap: 6px;
-        margin-top: 3px;
-        flex-wrap: wrap;
+        gap: 1.8mm;
+        margin-bottom: 1mm;
+        font-size: 7.9pt;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--ink);
       }
 
-      .pill {
-        font-size: 8px;
-        font-weight: 800;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        padding: 1.5px 6px;
-        border-radius: 999px;
-        background: #e7f6ee;
-        color: var(--success);
+      .skill-group h3::before {
+        content: '';
+        width: 1.3mm;
+        height: 1.3mm;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: none;
       }
 
-      .pill.progress {
-        background: #fdf3e3;
-        color: var(--sev-high);
+      .skill-group p {
+        font-size: 7.7pt;
+        line-height: 1.5;
+        color: var(--ink-2);
       }
 
-      .edu-year {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 8.6px;
-        color: var(--muted);
+      .side__languages {
+        margin-top: 0;
+        padding-top: 0;
       }
 
       .lang {
-        margin-bottom: 6px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 3mm;
+        padding: 1.5mm 0;
+        border-bottom: 1px solid var(--line-soft);
       }
 
       .lang:last-child {
-        margin-bottom: 0;
+        border-bottom: 0;
+        padding-bottom: 0;
       }
 
-      .lang-top {
-        display: flex;
-        justify-content: space-between;
-        font-size: 10px;
-        margin-bottom: 4px;
-      }
-
-      .lang-top b {
+      .lang b {
+        font-size: 8.2pt;
         font-weight: 700;
         color: var(--ink);
       }
 
-      .lang-top span {
+      .lang span {
+        font-family: var(--font-mono);
+        font-size: 6.9pt;
         color: var(--muted);
-        font-size: 9.2px;
       }
 
-      .bar {
-        height: 5px;
-        border-radius: 999px;
-        background: var(--line);
-        overflow: hidden;
-      }
-
-      .bar i {
-        display: block;
-        height: 100%;
-        border-radius: 999px;
-        background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      }
-
-      /* --------------------------- footer ------------------------- */
-      footer.cv-foot {
+      /* ---------------------------- footer -------------------------- */
+      .foot {
+        flex: none;
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        gap: 10px;
-        padding: 3.5mm 12mm;
+        justify-content: space-between;
+        gap: 5mm;
+        padding: 2.6mm 11mm;
         border-top: 1px solid var(--line);
-        font-size: 8.8px;
+        font-size: 6.9pt;
         color: var(--muted);
-        background: #fbfcfe;
       }
 
-      footer.cv-foot b {
-        color: var(--ink);
-        font-weight: 700;
+      .foot b {
+        font-weight: 600;
+        color: var(--ink-2);
       }
 
-      /* ============================================================
-         SCREEN
-         ============================================================ */
-      @media screen and (max-width: 900px) {
-        .page {
-          width: 100%;
-          min-height: 0;
-          margin: 0;
-          box-shadow: none;
-        }
-
-        .toolbar {
-          position: static;
-          justify-content: center;
-          padding: 16px 12px;
-          flex-wrap: wrap;
-        }
-
-        .body {
-          grid-template-columns: 1fr;
-        }
-
-        .col-main,
-        .col-side {
-          border: 0;
-          padding: 20px;
-        }
-
-        .stats {
-          grid-template-columns: repeat(3, 1fr);
-        }
-
-        .stat:nth-child(3) {
-          border-right: 0;
-        }
-      }
-
-      /* ============================================================
-         PRINT — single page
-         ============================================================ */
+      /* ---------------------------- print --------------------------- */
       @media print {
         body {
           background: #fff;
@@ -687,33 +532,72 @@
         }
 
         .page {
-          width: 210mm;
-          height: 297mm;
-          min-height: 0;
           margin: 0;
           box-shadow: none;
+          height: 297mm;
         }
 
         .section,
-        .entry {
+        .entry,
+        .edu {
           break-inside: avoid;
-        }
-
-        .stats {
-          grid-template-columns: repeat(4, 1fr);
-        }
-
-        /* If the printer drops background graphics, gradient-clipped text
-           would turn invisible. A solid colour keeps the name readable. */
-        .name {
-          background: none;
-          color: #eaf1fb;
-          -webkit-text-fill-color: #eaf1fb;
         }
 
         * {
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
+        }
+      }
+
+      @media screen and (max-width: 860px) {
+        .page {
+          width: 100%;
+          height: auto;
+          margin: 0;
+          box-shadow: none;
+        }
+
+        .toolbar {
+          position: static;
+          justify-content: center;
+          padding: 16px 12px;
+        }
+
+        .hdr__inner,
+        .body {
+          display: block;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .stat:nth-child(2) {
+          border-right: 0;
+        }
+
+        .stat:nth-child(3),
+        .stat:nth-child(4) {
+          border-top: 1px solid var(--line-soft);
+        }
+
+        .stat:first-child {
+          padding-left: 5mm;
+        }
+
+        .main,
+        .side {
+          padding: 6mm 6mm;
+        }
+
+        .edu-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .foot {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 4mm 6mm;
         }
       }
     </style>
@@ -727,9 +611,10 @@
 
     <article class="page">
       <header class="hdr">
-        <div class="wrap hdr-inner">
-          <div class="hdr-top">
-            <img class="avatar" src="photo-hugo.jpg" alt="" width="50" height="50" />
+        <div class="hdr__strip"></div>
+        <div class="hdr__inner">
+          <div class="identity">
+            <img class="avatar" src="photo-hugo.jpg" alt="" width="68" height="68" />
             <div>
               <h1 class="name">Hugo Ramírez</h1>
               <p class="role">Technical Support Specialist <span>(L1 / L2)</span></p>
@@ -737,7 +622,7 @@
             </div>
           </div>
 
-          <div class="hdr-contact">
+          <div class="contact">
             <a href="mailto:hugoo.ramirez493@gmail.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
               hugoo.ramirez493@gmail.com
@@ -746,10 +631,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
               +57 322 596 3903
             </a>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg>
-              Cali, Colombia · Remote (US / EU hours)
-            </span>
+            <a class="wide" href="https://portfolio-oficial-roan.vercel.app" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+              portfolio-oficial-roan.vercel.app
+            </a>
             <a href="https://www.linkedin.com/in/hugo-ramirezr" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM0 8h5v16H0V8zm7.5 0h4.78v2.2h.07c.67-1.2 2.3-2.47 4.73-2.47 5.06 0 6 3.3 6 7.6V24h-5v-7.6c0-1.8-.03-4.1-2.5-4.1-2.5 0-2.88 1.95-2.88 3.96V24h-5V8z" /></svg>
               linkedin.com/in/hugo-ramirezr
@@ -758,25 +643,21 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z" /></svg>
               github.com/hugoramirez93
             </a>
-            <a href="https://portfolio-oficial-roan.vercel.app" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
-              portfolio-oficial-roan.vercel.app
-            </a>
           </div>
         </div>
       </header>
 
-      <section class="stats">
-        <div class="stat"><b>4+</b><span class="lbl">Years in support</span></div>
-        <div class="stat"><b>92%</b><span class="lbl">CSAT</span></div>
-        <div class="stat"><b>20+</b><span class="lbl">Cases / day</span></div>
-        <div class="stat"><b>15+</b><span class="lbl">Enterprise accounts</span></div>
+      <section class="stats" aria-label="Career metrics">
+        <div class="stat"><b>4+</b><span>Years in support</span></div>
+        <div class="stat"><b>92%</b><span>CSAT</span></div>
+        <div class="stat"><b>20+</b><span>Cases / day</span></div>
+        <div class="stat"><b>15+</b><span>Enterprise accounts</span></div>
       </section>
 
       <div class="body">
-        <div class="col-main">
+        <main class="main">
           <section class="section">
-            <h2 class="section-title">Professional Summary</h2>
+            <h2 class="sec-title">Professional Summary</h2>
             <p class="summary">
               Technical Support Specialist with <strong>4+ years</strong> of L1/L2 support for enterprise SaaS and CPQ
               platforms. Strong in troubleshooting, <strong>log analysis, root-cause analysis (RCA)</strong> and incident
@@ -786,17 +667,17 @@
           </section>
 
           <section class="section">
-            <h2 class="section-title">Work Experience</h2>
+            <h2 class="sec-title">Work Experience</h2>
 
             <div class="entry">
-              <div class="entry-head">
+              <div class="entry__head">
                 <div>
-                  <div class="entry-title">Technical Support Specialist (Tier 1 &amp; Tier 2)</div>
-                  <div class="entry-org">Revalize / Configure One</div>
+                  <div class="entry__role">Technical Support Specialist (Tier 1 &amp; Tier 2)</div>
+                  <div class="entry__org">Revalize / Configure One</div>
                 </div>
-                <div class="entry-period">Feb 2025 – Present</div>
+                <div class="entry__period">Feb 2025 – Present</div>
               </div>
-              <div class="entry-context">Enterprise CPQ SaaS platform for complex product configuration · Remote</div>
+              <div class="entry__context">Enterprise CPQ SaaS platform for complex product configuration · Remote</div>
               <ul class="bullets">
                 <li>Resolve 20+ daily L1/L2 cases on an enterprise CPQ SaaS platform, sustaining 92% CSAT and a 5-minute first-response SLA.</li>
                 <li>Investigate and document 30+ incidents and RCAs, tracing root causes through system logs, error telemetry and cloud diagnostics.</li>
@@ -806,14 +687,14 @@
             </div>
 
             <div class="entry">
-              <div class="entry-head">
+              <div class="entry__head">
                 <div>
-                  <div class="entry-title">Technical Support &amp; Project Coordination (Junior PM)</div>
-                  <div class="entry-org">BluePixel</div>
+                  <div class="entry__role">Technical Support &amp; Project Coordination (Junior PM)</div>
+                  <div class="entry__org">BluePixel</div>
                 </div>
-                <div class="entry-period">Mar 2024 – Nov 2024</div>
+                <div class="entry__period">Mar 2024 – Nov 2024</div>
               </div>
-              <div class="entry-context">Technical Support / Client Solutions · Remote</div>
+              <div class="entry__context">Technical Support / Client Solutions · Remote</div>
               <ul class="bullets">
                 <li>Managed project timelines, client communication and task prioritization for high-profile accounts including Lifemiles–Avianca and Altabix.</li>
                 <li>Supported technical teams with issue tracking, follow-up and resolution workflows, bridging clients and development teams.</li>
@@ -821,14 +702,14 @@
             </div>
 
             <div class="entry">
-              <div class="entry-head">
+              <div class="entry__head">
                 <div>
-                  <div class="entry-title">Bilingual Customer &amp; Technical Support Specialist</div>
-                  <div class="entry-org">Teleperformance LATAM</div>
+                  <div class="entry__role">Bilingual Customer &amp; Technical Support Specialist</div>
+                  <div class="entry__org">Teleperformance LATAM</div>
                 </div>
-                <div class="entry-period">Mar 2021 – Nov 2023</div>
+                <div class="entry__period">Mar 2021 – Nov 2023</div>
               </div>
-              <div class="entry-context">Uber Eats &amp; VRBO · Remote, US &amp; Canada markets</div>
+              <div class="entry__context">Uber Eats &amp; VRBO · Remote, US &amp; Canada markets</div>
               <ul class="bullets">
                 <li>Handled high-volume technical and customer support across chat, phone and email, resolving 20+ daily cases for Uber Eats and VRBO.</li>
                 <li>Troubleshot account access, billing, payment-gateway failures, refunds and account restrictions, plus password resets and security cases.</li>
@@ -837,95 +718,81 @@
           </section>
 
           <section class="section">
-            <h2 class="section-title">Education &amp; Certifications</h2>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;">
-              <div class="edu" style="margin: 0;">
-                <div class="edu-degree">Systems Engineering (B.Sc.)</div>
-                <div class="edu-inst">Fundación Universitaria San Mateo · In progress · Expected Dec 2027</div>
+            <h2 class="sec-title">Education &amp; Certifications</h2>
+            <div class="edu-grid">
+              <div class="edu">
+                <div class="edu__degree">
+                  Systems Engineering (B.Sc.)
+                  <span class="status status--progress">In progress</span>
+                </div>
+                <div class="edu__inst">Fundación Universitaria San Mateo · Expected Dec 2027</div>
               </div>
-              <div class="edu" style="margin: 0;">
-                <div class="edu-degree">Full Stack Web Development</div>
-                <div class="edu-inst">PONAO Innovar · Sep 2025 – Dec 2025 · Completed</div>
+              <div class="edu">
+                <div class="edu__degree">
+                  Full Stack Web Development
+                  <span class="status status--done">Completed</span>
+                </div>
+                <div class="edu__inst">PONAO Innovar · Sep 2025 – Dec 2025</div>
               </div>
-              <div class="edu" style="margin: 0;">
-                <div class="edu-degree">Talento Tech – Full Stack Development Bootcamp</div>
-                <div class="edu-inst">Talento Tech · Feb 2025 – Aug 2025 · Completed · Government-certified bootcamp</div>
+              <div class="edu">
+                <div class="edu__degree">
+                  Talento Tech – Full Stack Bootcamp
+                  <span class="status status--done">Completed</span>
+                </div>
+                <div class="edu__inst">Talento Tech · Feb 2025 – Aug 2025 · Government-certified</div>
               </div>
-              <div class="edu" style="margin: 0;">
-                <div class="edu-degree">Meta Front-End Developer Certificate</div>
-                <div class="edu-inst">Meta · Coursera · 2022 – 2023 · Completed</div>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <aside class="col-side">
-          <section class="section">
-            <h2 class="section-title">Core Skills</h2>
-
-            <div class="comp-group">
-              <div class="comp-title">Support &amp; Incident Management</div>
-              <div class="comp-items">
-                <span>L1 / L2 Support</span><span>Incident Management</span>
-                <span>Escalation Handling</span><span>Root Cause Analysis (RCA)</span>
-                <span>SLA &amp; KPI Management</span><span>Customer Success</span>
-              </div>
-            </div>
-
-            <div class="comp-group">
-              <div class="comp-title">Troubleshooting &amp; Debugging</div>
-              <div class="comp-items">
-                <span>Log Analysis</span><span>Error Telemetry</span>
-                <span>API / SSO (OIDC)</span><span>Issue Reproduction</span>
-                <span>Postman</span>
-              </div>
-            </div>
-
-            <div class="comp-group">
-              <div class="comp-title">Systems, Cloud &amp; Networking</div>
-              <div class="comp-items">
-                <span>Cloud Environments</span><span>Windows / Linux</span>
-                <span>Networking</span><span>SSL / TLS</span><span>SQL &amp; Databases</span>
-              </div>
-            </div>
-
-            <div class="comp-group">
-              <div class="comp-title">Enterprise Tools</div>
-              <div class="comp-items">
-                <span>Salesforce</span><span>Jira</span><span>Zendesk</span><span>Genesys Cloud</span>
-                <span>Citrix</span><span>MS Teams</span><span>Google Workspace</span>
-              </div>
-            </div>
-
-            <div class="comp-group">
-              <div class="comp-title">Development &amp; AI Tools</div>
-              <div class="comp-items">
-                <span>JavaScript</span><span>React</span><span>Node.js</span><span>REST APIs</span>
-                <span>HTML / CSS</span><span>Git</span><span>GitHub Copilot</span>
-                <span>ChatGPT</span><span>Google Gemini</span><span>Claude Code</span>
-                <span>OpenCode</span><span>Codex</span>
+              <div class="edu">
+                <div class="edu__degree">
+                  Meta Front-End Developer Certificate
+                  <span class="status status--done">Completed</span>
+                </div>
+                <div class="edu__inst">Meta · Coursera · 2022 – 2023</div>
               </div>
             </div>
           </section>
+        </main>
 
+        <aside class="side">
           <section class="section">
-            <h2 class="section-title">Languages</h2>
+            <h2 class="sec-title">Core Skills</h2>
 
-            <div class="lang">
-              <div class="lang-top"><b>Spanish</b><span>Native</span></div>
-              <div class="bar"><i style="width: 100%"></i></div>
+            <div class="skill-group">
+              <h3>Support &amp; Incident Management</h3>
+              <p>L1 / L2 Support · Incident Management · Escalation Handling · Root Cause Analysis (RCA) · SLA &amp; KPI Management · Customer Success</p>
             </div>
-            <div class="lang">
-              <div class="lang-top"><b>English</b><span>C1 · Professional</span></div>
-              <div class="bar"><i style="width: 88%"></i></div>
+
+            <div class="skill-group">
+              <h3>Troubleshooting &amp; Debugging</h3>
+              <p>Log Analysis · Error Telemetry · API / SSO (OIDC) · Issue Reproduction · Postman</p>
             </div>
+
+            <div class="skill-group">
+              <h3>Systems, Cloud &amp; Networking</h3>
+              <p>Cloud Environments · Windows / Linux · Networking · SSL / TLS · SQL &amp; Databases</p>
+            </div>
+
+            <div class="skill-group">
+              <h3>Enterprise Tools</h3>
+              <p>Salesforce · Jira · Zendesk · Genesys Cloud · Citrix · MS Teams · Google Workspace</p>
+            </div>
+
+            <div class="skill-group">
+              <h3>Development &amp; AI Tools</h3>
+              <p>JavaScript · React · Node.js · REST APIs · HTML / CSS · Git · GitHub Copilot · ChatGPT · Google Gemini · Claude Code · OpenCode · Codex</p>
+            </div>
+          </section>
+
+          <section class="section side__languages">
+            <h2 class="sec-title">Languages</h2>
+            <div class="lang"><b>Spanish</b><span>Native</span></div>
+            <div class="lang"><b>English</b><span>C1 · Professional</span></div>
           </section>
         </aside>
       </div>
 
-      <footer class="cv-foot">
+      <footer class="foot">
         <span><b>Hugo Ramírez</b> · Technical Support Specialist (L1/L2)</span>
-        <span>hugoo.ramirez493@gmail.com · +57 322 596 3903 · linkedin.com/in/hugo-ramirezr</span>
+        <span>Cali, Colombia · hugoo.ramirez493@gmail.com · +57 322 596 3903 · linkedin.com/in/hugo-ramirezr</span>
       </footer>
     </article>
   </body>
