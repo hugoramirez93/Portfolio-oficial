@@ -8,7 +8,6 @@ export const personalInfo = {
   tagline:
     'I keep enterprise SaaS products running, diagnosing, reproducing and resolving production issues before they reach the customer again.',
   email: 'hugoo.ramirez493@gmail.com',
-  phone: '+57 322 596 3903',
   location: 'Cali, Colombia',
   timezone: 'GMT-5 (aligns with US Eastern & Central)',
   workMode: 'Remote · Open to relocation & US / EU hours',
@@ -222,7 +221,7 @@ export const incidentCases = [
     action:
       'Isolated the mismatch to the application-server certificate and guided the customer through installing the correct certificate and private key.',
     result: 'Restored access in ~31 hours.',
-    impact: 'Proposed safeguards to prevent recurrence.',
+    impact: 'Prevention steps documented with the customer.',
     tags: ['SSL / TLS', 'Log Analysis', 'Root Cause', 'Customer Guidance'],
     icon: 'ShieldOff',
   },

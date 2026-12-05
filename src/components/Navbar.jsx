@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, Moon, Sun, X, Download, MessageCircle } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import { Menu, Moon, Sun, X, Download, MessageCircle, Eye } from 'lucide-react'
 import { personalInfo } from '../data/portfolio'
-import { journey } from '../data/journey'
+import { journey, totalSteps } from '../data/journey'
 
 /** Short labels keep the pill nav compact. */
 const SHORT_LABELS = { 'case-studies': 'Cases' }
@@ -12,7 +12,6 @@ const links = journey
   .map((step) => ({
     to: step.path,
     label: SHORT_LABELS[step.id] || step.label,
-    end: step.path === '/',
   }))
 
 function isMac() {
@@ -23,7 +22,8 @@ function isMac() {
 export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const { pathname, hash } = useLocation()
+  const menuRef = useRef(null)
+  const burgerRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -32,14 +32,41 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close the mobile menu whenever the route changes.
-  useEffect(() => setOpen(false), [pathname, hash])
-
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
+  }, [open])
+
+  // Keep keyboard focus inside the open menu and let Escape close it.
+  useEffect(() => {
+    if (!open) return
+    const menu = menuRef.current
+    if (!menu) return
+    const focusables = [...menu.querySelectorAll('a[href], button:not([disabled])')]
+    focusables[0]?.focus()
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        burgerRef.current?.focus()
+        return
+      }
+      if (event.key !== 'Tab' || focusables.length === 0) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
   }, [open])
 
   return (
@@ -59,7 +86,6 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
               <NavLink
                 key={link.to}
                 to={link.to}
-                end={link.end}
                 className={({ isActive }) => `nav__link${isActive ? ' is-active' : ''}`}
               >
                 {link.label}
@@ -88,12 +114,16 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
               {theme === 'dark' ? <Sun /> : <Moon />}
             </button>
 
-            <a className="btn btn--ghost btn--sm nav__cv" href={personalInfo.resumeUrl} download>
+            <a
+              className="btn btn--ghost btn--sm nav__cv"
+              href={personalInfo.resumeUrl}
+              download="Hugo-Ramirez-CV.pdf"
+            >
               <Download className="btn__icon" aria-hidden="true" />
               <span className="nav__cta-text">CV</span>
             </a>
 
-            <Link className="btn btn--primary btn--sm nav__talk" to="/#contact">
+            <Link className="btn btn--primary btn--sm nav__talk" to="/#contact" aria-label="Contact Hugo">
               <MessageCircle className="btn__icon" aria-hidden="true" />
               <span className="nav__cta-text">Let&apos;s talk</span>
             </Link>
@@ -101,6 +131,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
             <button
               type="button"
               className="icon-btn nav__burger"
+              ref={burgerRef}
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
@@ -111,24 +142,33 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
         </div>
       </header>
 
-      <div className={`menu${open ? ' is-open' : ''}`} hidden={!open}>
+      <div className={`menu${open ? ' is-open' : ''}`} hidden={!open} ref={menuRef}>
         <nav className="menu__links" aria-label="Mobile">
           {links.map((link, i) => (
             <NavLink
               key={link.to}
               to={link.to}
-              end={link.end}
               className={({ isActive }) => `menu__link${isActive ? ' is-active' : ''}`}
+              onClick={() => setOpen(false)}
             >
               <span className="mono menu__num">{String(i + 1).padStart(2, '0')}</span>
               {link.label}
             </NavLink>
           ))}
-          <a className="menu__link" href="/#contact">
-            <span className="mono menu__num">07</span>
+          <a className="menu__link" href="/#contact" onClick={() => setOpen(false)}>
+            <span className="mono menu__num">{String(totalSteps).padStart(2, '0')}</span>
             Contact
           </a>
-          <a className="menu__link menu__link--cv" href={personalInfo.resumeUrl} download>
+          <a className="menu__link" href={personalInfo.cvUrl} onClick={() => setOpen(false)}>
+            <Eye className="menu__cv-icon" size={16} aria-hidden="true" />
+            View CV
+          </a>
+          <a
+            className="menu__link menu__link--cv"
+            href={personalInfo.resumeUrl}
+            download="Hugo-Ramirez-CV.pdf"
+            onClick={() => setOpen(false)}
+          >
             <Download className="menu__cv-icon" size={16} aria-hidden="true" />
             Download CV
           </a>

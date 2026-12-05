@@ -86,21 +86,17 @@ async function main() {
     await writeFile(path.join(outDir, 'index.html'), page, 'utf8')
   }
 
-  const today = new Date().toISOString().slice(0, 10)
-  const entries = [
-    ...INDEXABLE_ROUTES.map((route) => ({
-      loc: `${SITE_URL}${route === '/' ? '/' : route}`,
-      priority: route === '/' ? '1.0' : '0.8',
-    })),
-    { loc: `${SITE_URL}/cv.html`, priority: '0.6' },
-  ]
+  const entries = INDEXABLE_ROUTES.map((route) => ({
+    loc: `${SITE_URL}${route === '/' ? '/' : route}`,
+    priority: route === '/' ? '1.0' : '0.8',
+  }))
 
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...entries.map(
       (e) =>
-        `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
+        `  <url>\n    <loc>${e.loc}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
     ),
     '</urlset>',
     '',
@@ -118,7 +114,16 @@ async function main() {
   )
 }
 
-main().catch((err) => {
-  console.error('[seo] failed:', err)
-  process.exit(1)
-})
+export { headFor, STRIP }
+
+// Only run the build step when this file is executed, not when a test
+// imports its helpers.
+const invokedDirectly =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+
+if (invokedDirectly) {
+  main().catch((err) => {
+    console.error('[seo] failed:', err)
+    process.exit(1)
+  })
+}

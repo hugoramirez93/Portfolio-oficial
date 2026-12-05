@@ -14,8 +14,9 @@ export default function Experience() {
         meta={['4+ years', 'Enterprise SaaS', 'CPQ', 'US · Canada · LATAM']}
       />
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section--flush">
         <div className="container">
+          <h2 className="sr-only">Work experience</h2>
           <div className="timeline">
             {experience.map((job, i) => (
               <Reveal
@@ -26,7 +27,7 @@ export default function Experience() {
               >
                 <div className="tl-head">
                   <div>
-                    <div className="tl-role">{job.role}</div>
+                    <h3 className="tl-role">{job.role}</h3>
                     <div className="tl-company" style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 6 }}>
                       <Building2 size={14} aria-hidden="true" />
                       {job.company}

@@ -103,13 +103,15 @@
   }
   /* Below this width the bar can only afford the theme toggle, one CTA and
      the burger, so the CV moves into the mobile menu. All three round off
-     to the same 36px footprint. */
+     to the same 44px touch target. */
   .nav__cv {
     display: none;
   }
-  .nav__talk {
-    width: 36px;
-    height: 36px;
+  .nav__talk,
+  .nav__burger,
+  .nav__actions .icon-btn {
+    width: 44px;
+    height: 44px;
     padding: 0;
   }
 }
@@ -587,12 +589,22 @@
   outline-offset: 3px;
 }
 
-.project--clickable .project__clickzone:focus-visible {
-  outline: none;
-}
-
 .project--clickable .project__clickzone:hover .project__media img {
   transform: scale(1.05);
+}
+
+/* The title carries the card-wide click target (stretched link), so the
+   whole card is reachable by keyboard and announced as a real link. */
+.project__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.project__links {
+  position: relative;
+  z-index: 1;
 }
 
 .project:hover {
@@ -631,6 +643,17 @@
   font-size: 16.5px;
   font-weight: 750;
   letter-spacing: -0.02em;
+}
+
+.project__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 .project__text {
@@ -1153,6 +1176,24 @@
   outline: none;
   background: transparent;
   font-size: 15px;
+}
+
+.palette__search input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.palette__kbd {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  color: var(--muted);
 }
 
 .palette__list {

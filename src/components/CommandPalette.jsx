@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Search, Download, Mail, Sun, Moon, CornerDownLeft } from 'lucide-react'
+import { Search, Download, Mail, Sun, Moon, CornerDownLeft, Eye } from 'lucide-react'
 import { journey } from '../data/journey'
 import { personalInfo } from '../data/portfolio'
 import { GitHubIcon, LinkedInIcon } from './icons'
@@ -37,6 +37,15 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
         keywords: 'resume cv pdf download curriculum',
         icon: Download,
         run: () => window.open(personalInfo.resumeUrl, '_blank', 'noopener'),
+      },
+      {
+        id: 'view-cv',
+        group: 'Actions',
+        label: 'View CV (web version)',
+        hint: 'HTML',
+        keywords: 'resume cv view read web html curriculum',
+        icon: Eye,
+        run: () => window.open(personalInfo.cvUrl, '_blank', 'noopener'),
       },
       {
         id: 'email',
@@ -102,9 +111,14 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
   }, [filtered])
 
   // Reset the highlight whenever the result set changes or the palette opens.
-  useEffect(() => {
+  // Adjusting state during render is React's recommended alternative to an
+  // effect that only mirrors props/state.
+  const resetKey = `${query}\u0000${open}`
+  const [lastResetKey, setLastResetKey] = useState(resetKey)
+  if (resetKey !== lastResetKey) {
+    setLastResetKey(resetKey)
     setActive(0)
-  }, [query, open])
+  }
 
   // Move focus into the input, and restore it to wherever it was on close.
   useEffect(() => {
@@ -147,6 +161,24 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
     }
   }
 
+  const onPanelKeyDown = (event) => {
+    if (event.key !== 'Tab') return
+    const panel = event.currentTarget
+    const focusables = [...panel.querySelectorAll('input, button:not([disabled]), a[href]')].filter(
+      (node) => node.offsetParent !== null,
+    )
+    if (focusables.length === 0) return
+    const first = focusables[0]
+    const last = focusables[focusables.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
   return (
     <div
       className={`palette${open ? ' is-open' : ''}`}
@@ -158,7 +190,7 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div className="palette__panel">
+      <div className="palette__panel" onKeyDown={onPanelKeyDown}>
         <div className="palette__search">
           <Search aria-hidden="true" />
           <input

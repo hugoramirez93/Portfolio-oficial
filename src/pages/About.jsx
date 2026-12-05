@@ -38,7 +38,7 @@ export default function About() {
         description="Self-taught in development and a fast learner. I grow through repetition, logic and teamwork, and I live by one idea: never stop learning."
       />
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section--flush">
         <div className="container">
           <div className="bento">
             <Reveal className="bento__cell b-4" data-spotlight>
@@ -114,7 +114,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section--flush">
         <div className="container">
           <h2 style={{ fontSize: 'clamp(24px, 3.4vw, 36px)', marginBottom: 26 }}>How I work</h2>
           <div className="bento">

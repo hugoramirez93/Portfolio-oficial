@@ -16,9 +16,6 @@ export const SITE_URL = 'https://portfolio-oficial-roan.vercel.app'
 /** Appended to the short `title` on every page except the home page. */
 export const TITLE_SUFFIX = ' · Hugo Ramírez — Technical Support Specialist (L1/L2)'
 
-/** Short share-title used inside OG / Twitter cards. */
-export const SHARE_TITLE = 'Hugo Ramírez — Technical Support Specialist (L1/L2)'
-
 export const SEO = {
   '/': {
     fullTitle: true,
@@ -53,21 +50,21 @@ export const SEO = {
     title: 'Case Studies',
     shareTitle: 'Case Studies — Incidents, root cause to fix',
     description:
-      'Three real production incidents investigated end to end: SSO authentication failure, broken deep links and an expired-credential outage, with root cause and prevention.',
+      'Three production incidents investigated end to end: an SSO authentication failure after a Keycloak upgrade, a Dynamics CRM quote-creation failure and an expired TLS certificate outage, with root cause and prevention.',
     image: '/og/case-studies.png',
   },
   '/projects': {
     title: 'Projects',
-    shareTitle: 'Projects — Full-stack & front-end work',
+    shareTitle: 'Projects — Front-end & JavaScript work',
     description:
-      'Full-stack and front-end projects built with React, Node.js, Angular and TypeScript: e-commerce platforms with real payments, REST APIs and UI replicas.',
+      'Front-end and JavaScript projects: responsive interfaces, a streaming UI replica, a localStorage expense tracker, an OpenWeatherMap app and a landing page, with source code and live demos.',
     image: '/og/projects.png',
   },
   '/education': {
     title: 'Education',
     shareTitle: 'Education & verified certifications',
     description:
-      'Systems Engineering degree in progress, a full-stack development bootcamp and verified Coursera certifications from Meta and UC Davis.',
+      'Systems Engineering degree in progress, government-certified full-stack bootcamps (Talento Tech and PONAO) and verified Coursera certifications from Meta and UC Davis.',
     image: '/og/education.png',
   },
 }

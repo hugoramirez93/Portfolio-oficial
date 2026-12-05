@@ -31,14 +31,13 @@ export default function StepNav() {
             Guided tour · {marker + 1}/{totalSteps}
           </span>
 
-          <ol className="stepnav__dots">
+          <ol className="stepnav__dots" aria-hidden="true">
             {journey.map((step, i) => {
               const state = i < marker ? 'done' : i === marker ? 'current' : 'todo'
               return (
                 <li
                   key={step.id}
                   className={`stepnav__dot stepnav__dot--${state}`}
-                  title={`${i + 1}. ${step.label} — ${step.title}`}
                 />
               )
             })}

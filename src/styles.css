@@ -120,7 +120,8 @@ p {
   --ink: #eef4ff;
   --ink-2: #c8d4e8;
   --muted: #93a2bd;
-  --faint: #6b7689;
+  --faint: #8d97a9;
+  --control-line: #64748b;
 
   --cyan: #22d3ee;
   --violet: #8b5cf6;
@@ -176,10 +177,14 @@ p {
   --ink: #0a1020;
   --ink-2: #26314b;
   --muted: #586585;
-  --faint: #7c88a4;
+  --faint: #5f6b85;
+  --control-line: #64748b;
 
-  --accent: #0891b2;
-  --accent-2: #7c3aed;
+  /* Light mode needs its own gradients: the raw cyan/violet leave white
+     button text at 1.8:1 and clipped gradient text at 1.7:1. */
+  --grad: linear-gradient(120deg, #0369a1, #4338ca);
+  --accent: #0e7490;
+  --accent-2: #6d28d9;
   --accent-ink: #ffffff;
 
   /* Semantic colours are used as *text* on tinted surfaces, so they need
@@ -234,6 +239,10 @@ p {
 .section {
   position: relative;
   padding-block: clamp(64px, 9vw, 112px);
+}
+
+.section--flush {
+  padding-top: 0;
 }
 
 .section-head {
@@ -395,6 +404,18 @@ p {
 
 .btn:active {
   transform: translateY(0);
+}
+
+.btn:disabled,
+.btn[aria-busy='true'] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn[aria-busy='true'] {
+  cursor: progress;
 }
 
 .btn--primary {
@@ -818,6 +839,21 @@ p {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 32px;
+}
+
+.hero__cvlink {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.hero__cvlink a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero__cvlink a:hover {
+  color: var(--ink);
 }
 
 .hero__chips {
@@ -1391,7 +1427,7 @@ p {
   width: 100%;
   padding: 13px 15px;
   border-radius: var(--r-sm);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   background: color-mix(in srgb, var(--bg) 60%, transparent);
   font-size: 14.5px;
   transition:
@@ -1399,11 +1435,30 @@ p {
     box-shadow 0.2s ease;
 }
 
-.field input:focus,
-.field textarea:focus {
-  outline: none;
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.field--error input,
+.field--error textarea {
+  border-color: var(--rose);
+}
+
+.field__err {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--rose);
+}
+
+.contact__privacy {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--faint);
 }
 
 .field textarea {
@@ -1574,6 +1629,32 @@ p {
     transform: none;
     transition: none;
   }
+
+  .status-dot,
+  .typewriter__caret,
+  .terminal__caret,
+  .scroll-cue__track {
+    animation: none;
+  }
+
+  .card,
+  .metric,
+  .bento__cell {
+    transition: none;
+  }
+}
+
+/* Windows High Contrast removes backgrounds, which would leave clipped
+   gradient text invisible (it is painted with `color: transparent`). */
+@media (forced-colors: active) {
+  .grad-text,
+  .metric__value,
+  .bento__num,
+  .palette__kbd {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
 }
 
 /* ---------- 16. Responsive ---------- */
@@ -1582,8 +1663,9 @@ p {
     grid-template-columns: minmax(0, 1fr);
     gap: 44px;
   }
+  /* Text first on small screens: the role and the CTAs must be visible
+     before the portrait, not after it. */
   .hero__aside {
-    order: -1;
     width: min(100%, 340px);
   }
   .portrait {

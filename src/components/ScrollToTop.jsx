@@ -12,7 +12,15 @@ export default function ScrollToTop() {
     if (hash) {
       // Wait one frame so the destination page has actually rendered.
       const id = window.setTimeout(() => {
-        const target = document.querySelector(hash)
+        // Hash values come from the URL, so they may not be valid selectors.
+        // getElementById with a decoded segment never throws on odd input.
+        const target = (() => {
+          try {
+            return document.getElementById(decodeURIComponent(hash.slice(1)))
+          } catch {
+            return null
+          }
+        })()
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
         else window.scrollTo(0, 0)
       }, 60)

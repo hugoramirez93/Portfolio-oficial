@@ -5,7 +5,12 @@ import Reveal from './Reveal'
 /** Counts up from 0 to `value` the first time it scrolls into view. */
 function Counter({ value, prefix = '', suffix = '' }) {
   const ref = useRef(null)
-  const [shown, setShown] = useState(0)
+  const [shown, setShown] = useState(() => {
+    const reduce =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    return reduce || typeof IntersectionObserver === 'undefined' ? value : 0
+  })
 
   useEffect(() => {
     const node = ref.current
@@ -15,10 +20,9 @@ function Counter({ value, prefix = '', suffix = '' }) {
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-    if (reduce || typeof IntersectionObserver === 'undefined') {
-      setShown(value)
-      return
-    }
+    // The static value is already rendered by the lazy initial state above;
+    // there is nothing to observe when motion is reduced or IO is missing.
+    if (reduce || typeof IntersectionObserver === 'undefined') return
 
     let frame = 0
     const observer = new IntersectionObserver(

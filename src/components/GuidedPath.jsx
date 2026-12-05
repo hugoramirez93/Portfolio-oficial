@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { journey } from '../data/journey'
+import { journey, totalSteps } from '../data/journey'
 import Reveal from './Reveal'
 
 /**
@@ -26,7 +26,9 @@ export default function GuidedPath() {
               <span className="path__icon">
                 <Icon aria-hidden="true" />
               </span>
-              <span className="path__num">{String(i + 1).padStart(2, '0')} / 07</span>
+              <span className="path__num">
+                {String(i + 1).padStart(2, '0')} / {String(totalSteps).padStart(2, '0')}
+              </span>
             </div>
 
             <h3 className="path__title">{step.title}</h3>

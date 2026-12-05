@@ -16,7 +16,7 @@ export default function CaseStudies() {
         meta={['RCA', 'Log Analysis', 'TLS', 'SSO / OIDC', 'Integrations']}
       />
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section--flush">
         <div className="container" style={{ display: 'grid', gap: 18 }}>
           {incidentCases.map((incident, i) => {
             const Icon = ICONS[incident.icon] ?? ShieldOff

@@ -2,9 +2,19 @@ import { useCallback, useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'aurora-theme'
 
+function readStoredTheme() {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY)
+  } catch {
+    // Storage can be blocked (private mode, embedded webviews, strict
+    // privacy settings). The site must still paint with a sane theme.
+    return null
+  }
+}
+
 function readInitialTheme() {
   if (typeof window === 'undefined') return 'dark'
-  const stored = window.localStorage.getItem(STORAGE_KEY)
+  const stored = readStoredTheme()
   if (stored === 'light' || stored === 'dark') return stored
   return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
@@ -15,7 +25,11 @@ export default function useTheme() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    window.localStorage.setItem(STORAGE_KEY, theme)
+    try {
+      window.localStorage.setItem(STORAGE_KEY, theme)
+    } catch {
+      // Persisting is best-effort; the in-memory theme still works.
+    }
   }, [theme])
 
   const toggleTheme = useCallback(() => {

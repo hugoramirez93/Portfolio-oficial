@@ -26,6 +26,8 @@ function scrollToNext() {
 export default function Hero() {
   const csat = stats.find((s) => s.label.toLowerCase().includes('csat'))
   const sla = stats.find((s) => s.label.toLowerCase().includes('first-response'))
+  const [firstName, ...restOfName] = personalInfo.name.split(' ')
+  const lastName = restOfName.join(' ')
 
   const format = (stat) =>
     stat ? `${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}` : ''
@@ -40,9 +42,9 @@ export default function Hero() {
           </span>
 
           <h1 className="hero__title">
-            {personalInfo.name.split(' ')[0]}
+            {firstName}
             <br />
-            <span className="grad-text">{personalInfo.name.split(' ')[1]}</span>
+            <span className="grad-text">{lastName}</span>
           </h1>
 
           <p className="hero__role">
@@ -56,15 +58,23 @@ export default function Hero() {
           <p className="hero__tagline">{personalInfo.tagline}</p>
 
           <div className="hero__cta">
-            <Link className="btn btn--primary" to="/about">
-              Start the tour
+            <Link className="btn btn--primary" to="/experience">
+              View experience
               <ArrowRight className="btn__icon" aria-hidden="true" />
             </Link>
-            <a className="btn btn--ghost" href={personalInfo.resumeUrl} download>
+            <a
+              className="btn btn--ghost"
+              href={personalInfo.resumeUrl}
+              download="Hugo-Ramirez-CV.pdf"
+            >
               <Download className="btn__icon" aria-hidden="true" />
-              Download resume
+              Download CV
             </a>
           </div>
+
+          <p className="hero__cvlink">
+            <a href={personalInfo.cvUrl}>Or read the CV in your browser</a>
+          </p>
 
           <div className="hero__chips">
             {CHIPS.map((chip) => (

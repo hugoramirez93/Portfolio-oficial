@@ -23,7 +23,7 @@ export default function Education() {
         meta={[`${education.length} credentials`, 'Verified links', 'Timeline by recency']}
       />
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section--flush">
         <div className="container">
           <div className="edu-timeline">
             {education
@@ -44,7 +44,7 @@ export default function Education() {
                         <Icon size={18} aria-hidden="true" />
                       </span>
                       <div className="edu-item__meta">
-                        <div className="edu-item__title">{item.title}</div>
+                        <h3 className="edu-item__title">{item.title}</h3>
                         <div className="edu-item__inst">{item.institution} · {item.location} · {item.type}</div>
                       </div>
                       <div className="edu-item__right">

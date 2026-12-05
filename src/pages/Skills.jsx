@@ -32,8 +32,9 @@ export default function Skills() {
         meta={['L1 / L2 Support', 'Incident Management', 'Log Analysis', 'Cloud', 'SQL', 'AI-Assisted']}
       />
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section--flush">
         <div className="container">
+          <h2 className="sr-only">Core skills</h2>
           <div className="bento">
             {competencies.map((group, i) => {
               const Icon = ICONS[group.icon] ?? Wrench

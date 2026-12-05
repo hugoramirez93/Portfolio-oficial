@@ -35,7 +35,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section--flush">
         <div className="container tech-split">
           <Reveal>
             <span className="eyebrow">
@@ -66,7 +66,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section--flush">
         <div className="container">
           <SectionHeading
             eyebrow="The guided tour"
@@ -77,8 +77,6 @@ export default function Home() {
           <GuidedPath />
         </div>
       </section>
-
-      <ToolMarquee />
 
       <Contact />
     </>

@@ -7,6 +7,17 @@ import { GitHubIcon, LinkedInIcon } from './icons'
 
 const EMAIL = personalInfo.email
 const ENDPOINT = 'https://api.web3forms.com/submit'
+const REQUEST_TIMEOUT_MS = 15_000
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+/** Client-side validation so every error points at the field that caused it. */
+function validate(form) {
+  const errors = {}
+  if (form.name.trim().length < 2) errors.name = 'Please enter your name.'
+  if (!EMAIL_PATTERN.test(form.email.trim())) errors.email = 'Please enter a valid email address.'
+  if (form.message.trim().length < 10) errors.message = 'Please write at least 10 characters.'
+  return errors
+}
 
 /**
  * Web3Forms access key — public by design and safe to ship in client code.
@@ -17,6 +28,7 @@ const WEB3FORMS_ACCESS_KEY =
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const [errors, setErrors] = useState({})
   const [copied, setCopied] = useState(false)
   const [status, setStatus] = useState('idle')
   const [mailtoHref, setMailtoHref] = useState('')
@@ -24,7 +36,11 @@ export default function Contact() {
   // address after the fields are cleared on a successful send.
   const [sentTo, setSentTo] = useState('')
 
-  const setField = (key) => (event) => setForm((prev) => ({ ...prev, [key]: event.target.value }))
+  const setField = (key) => (event) => {
+    const value = event.target.value
+    setForm((prev) => ({ ...prev, [key]: value }))
+    setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev))
+  }
 
   const copyEmail = async () => {
     try {
@@ -60,16 +76,22 @@ export default function Contact() {
     const honeypot = event.currentTarget.elements.botcheck
     if (honeypot && honeypot.checked) return
 
-    const href = buildMailto()
-    setMailtoHref(href)
-
-    if (!WEB3FORMS_ACCESS_KEY) {
-      setStatus('mailto')
-      window.location.href = href
+    const nextErrors = validate(form)
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors)
+      setStatus('idle')
+      document.getElementById(Object.keys(nextErrors)[0])?.focus()
       return
     }
 
+    const href = buildMailto()
+    setMailtoHref(href)
     setStatus('sending')
+
+    // Never leave the button stuck on "Sending…" if the network hangs.
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
+
     try {
       const response = await fetch(ENDPOINT, {
         method: 'POST',
@@ -84,6 +106,7 @@ export default function Contact() {
           message: form.message.trim(),
           botcheck: false,
         }),
+        signal: controller.signal,
       })
 
       const data = await response.json().catch(() => ({}))
@@ -92,17 +115,22 @@ export default function Contact() {
         // never sees their old draft sitting under the confirmation.
         setSentTo(form.email.trim())
         setForm({ name: '', email: '', subject: '', message: '' })
+        setErrors({})
         setStatus('success')
       } else {
         setStatus('error')
       }
-    } catch {
+    } catch (error) {
+      console.error('[contact] message could not be sent', error)
       setStatus('error')
+    } finally {
+      window.clearTimeout(timeoutId)
     }
   }
 
   const resetForm = () => {
     setForm({ name: '', email: '', subject: '', message: '' })
+    setErrors({})
     setMailtoHref('')
     setSentTo('')
     setStatus('idle')
@@ -214,7 +242,7 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={120}>
-            <form className="contact__form" onSubmit={handleSubmit} data-spotlight>
+            <form className="contact__form" onSubmit={handleSubmit} noValidate data-spotlight>
               <h3 className="chip chip--accent" style={{ justifySelf: 'start' }}>
                 <Send size={13} aria-hidden="true" />
                 Send a message
@@ -233,44 +261,60 @@ export default function Contact() {
               />
 
               <div className="contact__form-grid">
-                <div className="field">
+                <div className={`field${errors.name ? ' field--error' : ''}`}>
                   <label htmlFor="name">Your name</label>
                   <input
                     id="name"
                     name="name"
                     type="text"
                     required
+                    maxLength={80}
                     autoComplete="name"
                     value={form.name}
                     onChange={setField('name')}
                     disabled={busy}
                     placeholder="Jane Doe"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
                   />
+                  {errors.name && (
+                    <p className="field__err" id="name-error">
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
 
-                <div className="field">
+                <div className={`field${errors.email ? ' field--error' : ''}`}>
                   <label htmlFor="email">Your email</label>
                   <input
                     id="email"
                     name="email"
                     type="email"
                     required
+                    maxLength={120}
                     autoComplete="email"
                     value={form.email}
                     onChange={setField('email')}
                     disabled={busy}
                     placeholder="jane@company.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
                   />
+                  {errors.email && (
+                    <p className="field__err" id="email-error">
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
               </div>
 
               <div className="field">
-                <label htmlFor="subject">Subject</label>
+                <label htmlFor="subject">Subject (optional)</label>
                 <input
                   id="subject"
                   name="subject"
                   type="text"
-                  required
+                  maxLength={120}
                   value={form.subject}
                   onChange={setField('subject')}
                   disabled={busy}
@@ -278,23 +322,41 @@ export default function Contact() {
                 />
               </div>
 
-              <div className="field">
+              <div className={`field${errors.message ? ' field--error' : ''}`}>
                 <label htmlFor="message">Message</label>
                 <textarea
                   id="message"
                   name="message"
                   required
+                  maxLength={2000}
                   value={form.message}
                   onChange={setField('message')}
                   disabled={busy}
                   placeholder="Hi Hugo, we're hiring for a Tier 1/2 support role…"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'message-error' : undefined}
                 />
+                {errors.message && (
+                  <p className="field__err" id="message-error">
+                    {errors.message}
+                  </p>
+                )}
               </div>
 
-              <button type="submit" className="btn btn--primary" disabled={busy} style={{ width: '100%' }}>
+              <button
+                type="submit"
+                className="btn btn--primary"
+                disabled={busy}
+                aria-busy={busy}
+                style={{ width: '100%' }}
+              >
                 {busy ? <span className="spinner" aria-hidden="true" /> : <Send className="btn__icon" aria-hidden="true" />}
                 {busy ? 'Sending…' : 'Send message'}
               </button>
+
+              <p className="contact__privacy">
+                Your details are only used to reply to you. No newsletter, no sharing.
+              </p>
 
               {status === 'success' && (
                 <div className="notice notice--ok" role="status">
@@ -332,19 +394,6 @@ export default function Contact() {
                       Try again
                     </button>
                   </div>
-                </div>
-              )}
-
-              {status === 'mailto' && (
-                <div className="notice notice--ok" role="status">
-                  <p>
-                    <Check size={16} aria-hidden="true" />
-                    Your email app should have opened with the message ready to send.
-                  </p>
-                  <button type="button" className="btn btn--ghost btn--sm" onClick={resetForm}>
-                    <RotateCcw className="btn__icon" aria-hidden="true" />
-                    Write another
-                  </button>
                 </div>
               )}
             </form>
