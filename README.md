@@ -17,6 +17,7 @@ static files for Vercel.
 | Styling | Plain CSS with design tokens (`src/styles.css`, `src/pages.css`) — no Tailwind |
 | Hosting | Vercel (static build) |
 | Analytics | `@vercel/analytics` |
+| Tests | Vitest + Testing Library (jsdom) |
 
 ## Getting started
 
@@ -30,10 +31,15 @@ npm run dev        # http://127.0.0.1:4180
 ```bash
 npm run build      # vite build + per-route SEO (scripts/generate-seo.mjs)
 npm run preview    # serves dist/ on http://127.0.0.1:4181
+npm test           # Vitest + Testing Library
 ```
 
 `npm run build:spa` runs `vite build` **without** the SEO step, useful when you
 only want to check the bundle.
+
+`vercel.json` adds CSP, `nosniff`, `frame-ancestors`, `Referrer-Policy` and
+`Permissions-Policy`. Unknown paths get a real 404 (there is no SPA catch-all,
+because every route is pre-rendered).
 
 ## Routes
 
@@ -72,4 +78,14 @@ and is public by design; override it with `VITE_WEB3FORMS_KEY` (see
 ## CV
 
 `public/cv.html` is the printable source; `public/resume.pdf` is the exported
-two-page PDF. Keep them in sync when the CV changes.
+**single-page A4** PDF. After editing the CV, regenerate the PDF:
+
+```bash
+npm run cv:pdf
+```
+
+The script uses the locally installed Chrome/Edge (set `CHROME_PATH` if it is
+somewhere unusual), prints `public/cv.html` to `public/resume.pdf` and fails if
+the result is not exactly one page. `/cv.html` is `noindex` and deliberately
+excluded from `sitemap.xml` so the personal contact details in it are not
+indexed by search engines.

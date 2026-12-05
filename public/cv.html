@@ -6,8 +6,9 @@
     <title>Hugo Ramírez — CV · Technical Support Specialist (L1/L2)</title>
     <meta
       name="description"
-      content="Hugo Ramírez — Technical Support Specialist (L1/L2). Enterprise SaaS & CPQ. 92% CSAT, 5-minute first response, 30+ incident investigations and RCAs."
+      content="Hugo Ramírez — Technical Support Specialist (L1/L2). Enterprise SaaS & CPQ. 92% CSAT, 20+ cases per day, 15+ enterprise accounts."
     />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="color-scheme" content="dark light" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -276,7 +277,7 @@
         flex: 1;
         display: grid;
         grid-template-columns: 1.68fr 1fr;
-        align-items: start;
+        align-items: stretch;
       }
 
       .col-main {
@@ -285,8 +286,17 @@
       }
 
       .col-side {
+        display: flex;
+        flex-direction: column;
         padding: 6mm 12mm 6mm 6.5mm;
         background: linear-gradient(180deg, #fbfcfe, #ffffff);
+      }
+
+      /* Anchor Languages to the bottom so the column does not end in a
+         block of unexplained white space when the main column is taller. */
+      .col-side > .section:last-child {
+        margin-top: auto;
+        padding-top: 4mm;
       }
 
       .section {
@@ -678,9 +688,27 @@
 
         .page {
           width: 210mm;
-          min-height: 296mm;
+          height: 297mm;
+          min-height: 0;
           margin: 0;
           box-shadow: none;
+        }
+
+        .section,
+        .entry {
+          break-inside: avoid;
+        }
+
+        .stats {
+          grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* If the printer drops background graphics, gradient-clipped text
+           would turn invisible. A solid colour keeps the name readable. */
+        .name {
+          background: none;
+          color: #eaf1fb;
+          -webkit-text-fill-color: #eaf1fb;
         }
 
         * {
@@ -701,7 +729,7 @@
       <header class="hdr">
         <div class="wrap hdr-inner">
           <div class="hdr-top">
-            <img class="avatar" src="photo-hugo.jpg" alt="Hugo Ramírez" />
+            <img class="avatar" src="photo-hugo.jpg" alt="" width="50" height="50" />
             <div>
               <h1 class="name">Hugo Ramírez</h1>
               <p class="role">Technical Support Specialist <span>(L1 / L2)</span></p>
@@ -813,19 +841,19 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;">
               <div class="edu" style="margin: 0;">
                 <div class="edu-degree">Systems Engineering (B.Sc.)</div>
-                <div class="edu-inst">Fundación Universitaria San Mateo · In progress, expected Dec 2027</div>
-              </div>
-              <div class="edu" style="margin: 0;">
-                <div class="edu-degree">Talento Tech – Full Stack Development Bootcamp</div>
-                <div class="edu-inst">Talento Tech · Feb 2025 – Aug 2025</div>
+                <div class="edu-inst">Fundación Universitaria San Mateo · In progress · Expected Dec 2027</div>
               </div>
               <div class="edu" style="margin: 0;">
                 <div class="edu-degree">Full Stack Web Development</div>
-                <div class="edu-inst">PONAO Innovar · Sep 2025 – Dec 2025</div>
+                <div class="edu-inst">PONAO Innovar · Sep 2025 – Dec 2025 · Completed</div>
+              </div>
+              <div class="edu" style="margin: 0;">
+                <div class="edu-degree">Talento Tech – Full Stack Development Bootcamp</div>
+                <div class="edu-inst">Talento Tech · Feb 2025 – Aug 2025 · Completed · Government-certified bootcamp</div>
               </div>
               <div class="edu" style="margin: 0;">
                 <div class="edu-degree">Meta Front-End Developer Certificate</div>
-                <div class="edu-inst">Meta · Coursera · 2022 – 2023</div>
+                <div class="edu-inst">Meta · Coursera · 2022 – 2023 · Completed</div>
               </div>
             </div>
           </section>
