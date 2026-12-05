@@ -58,8 +58,8 @@ export default function Hero() {
           <p className="hero__tagline">{personalInfo.tagline}</p>
 
           <div className="hero__cta">
-            <Link className="btn btn--primary" to="/experience">
-              View experience
+            <Link className="btn btn--primary" to="/about">
+              View About
               <ArrowRight className="btn__icon" aria-hidden="true" />
             </Link>
             <a
